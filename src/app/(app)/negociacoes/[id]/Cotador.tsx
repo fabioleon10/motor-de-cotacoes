@@ -247,7 +247,7 @@ export function Cotador({ negociacaoId, hoje }: { negociacaoId: string; hoje: st
                         <span className="flex items-center gap-2">
                           <input
                             type="checkbox"
-                            checked={a.marcado}
+                            checked={(ajustes.adicionais[p.plano] ?? []).includes(a.id)}
                             onChange={() => alternarAdicional(p.plano, a.id)}
                             className="h-4 w-4 accent-marca-600"
                           />

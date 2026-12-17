@@ -72,7 +72,9 @@ async function main() {
   await essencial.getByText("Carro reserva: +15 dias").click();
   await page.waitForTimeout(800);
   await essencial.getByRole("button", { name: "Escolher este plano" }).click();
-  await page.waitForTimeout(1500);
+  // espera o recálculo do servidor chegar (em produção leva mais que no localhost)
+  await essencial.locator("p.text-3xl", { hasText: "260,94" }).waitFor({ timeout: 20000 }).catch(() => {});
+  await page.waitForTimeout(800);
   const valor = await essencial.locator("p.text-3xl").innerText();
   console.log(`  Essencial com adicionais: ${valor.replace(/\s+/g, " ")} (esperado R$ 260,94)`);
   await print(page, "05-cotador-ajustado", true);
