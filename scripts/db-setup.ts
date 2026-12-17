@@ -24,7 +24,7 @@ const USUARIOS_TESTE = [
   {
     email: process.env.SEED_ADMIN_EMAIL ?? "admin@guarita.app",
     senha: process.env.SEED_ADMIN_SENHA ?? "Guarita@2026",
-    nome: "Ana Administradora",
+    nome: "Fábio",
     papel: "admin",
     base_id: "ligados-internos",
     whatsapp: "11999990001",
