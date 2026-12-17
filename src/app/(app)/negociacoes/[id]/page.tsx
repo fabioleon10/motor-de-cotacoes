@@ -7,6 +7,7 @@ import {
   formatarCelular,
   formatarDataHora,
   formatarPlaca,
+  hojeISO,
   linkWhatsApp,
   NOME_UF,
   numeroProposta,
@@ -70,8 +71,8 @@ export default async function PaginaNegociacao({ params }: { params: Promise<{ i
             {neg.veiculo_marca} {neg.veiculo_modelo}
           </p>
           <p className="num text-sm text-stone-700">
-            {neg.veiculo_ano ?? "ano não informado"} · FIPE {formatarBRL(Number(neg.veiculo_fipe_centavos))} · circula em{" "}
-            {NOME_UF[neg.uf] ?? neg.uf}
+            {neg.veiculo_ano ?? "ano não informado"} · FIPE {formatarBRL(Number(neg.veiculo_fipe_centavos))} ·{" "}
+            {neg.uf ? `circula em ${NOME_UF[neg.uf] ?? neg.uf}` : "estado não informado"}
             {neg.veiculo_placa && <> · {formatarPlaca(neg.veiculo_placa)}</>}
           </p>
         </Cartao>
@@ -80,7 +81,7 @@ export default async function PaginaNegociacao({ params }: { params: Promise<{ i
       {!fechada && (
         <section>
           <h2 className="mb-3 text-lg font-extrabold">Cotar</h2>
-          <Cotador negociacaoId={id} />
+          <Cotador negociacaoId={id} hoje={hojeISO()} />
         </section>
       )}
 

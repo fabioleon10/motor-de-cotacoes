@@ -17,8 +17,8 @@ const NOMES_CATEGORIA: Record<string, string> = {
   caminhao: "Caminhão",
 };
 
-export function Cotador({ negociacaoId }: { negociacaoId: string }) {
-  const [ajustes, setAjustes] = useState<Ajustes>({ plano: null, adicionais: {}, adesoes: {}, cupom_pct: null });
+export function Cotador({ negociacaoId, hoje }: { negociacaoId: string; hoje: string }) {
+  const [ajustes, setAjustes] = useState<Ajustes>({ data: hoje, plano: null, adicionais: {}, adesoes: {}, cupom_pct: null });
   const [resultado, setResultado] = useState<ResultadoCotacao | null>(null);
   const [carregando, setCarregando] = useState(true);
   const [gerando, iniciarGeracao] = useTransition();
@@ -74,27 +74,69 @@ export function Cotador({ negociacaoId }: { negociacaoId: string }) {
       else setGerada({ token: r.token, numero: r.numero });
     });
 
-  if (!resultado) return <div className="h-48 animate-pulse rounded-2xl bg-stone-200" />;
+  const outraData = ajustes.data !== hoje;
+  const barraData = (
+    <div className="mb-3 flex flex-wrap items-center gap-2 text-sm">
+      <label htmlFor="data-cotacao" className="font-semibold text-stone-700">
+        Data da cotação
+      </label>
+      <input
+        id="data-cotacao"
+        type="date"
+        value={ajustes.data ?? hoje}
+        onChange={(e) => mudar({ data: e.target.value || hoje })}
+        className="rounded-lg border border-stone-300 bg-white px-2 py-1 text-sm"
+      />
+      {outraData ? (
+        <>
+          <Selo cor="ambar">Usando a tabela vigente em {ajustes.data?.split("-").reverse().join("/")}</Selo>
+          <button onClick={() => mudar({ data: hoje })} className="text-xs font-semibold text-marca-700 underline">
+            voltar pra hoje
+          </button>
+        </>
+      ) : (
+        <span className="text-xs text-stone-500">Hoje. Mude só pra conferir uma tabela de outra data.</span>
+      )}
+    </div>
+  );
+
+  if (!resultado)
+    return (
+      <>
+        {barraData}
+        <div className="h-48 animate-pulse rounded-2xl bg-stone-200" />
+      </>
+    );
 
   if (resultado.status === "erro") {
+    const precisaEstado = ["uf_obrigatoria", "uf_sem_regional", "regional_fora_da_base"].includes(resultado.codigo);
     return (
-      <Aviso tipo="erro">
-        <strong>Não dá pra cotar:</strong> {resultado.mensagem}
-        {resultado.codigo === "uf_sem_regional" || resultado.codigo === "regional_fora_da_base" ? (
-          <> — revise o estado de circulação.</>
-        ) : null}
-        {resultado.codigo === "plano_indisponivel" && (
-          <Botao variante="secundario" tamanho="sm" className="ml-2" onClick={() => mudar({ plano: null })}>
-            Limpar plano
-          </Botao>
-        )}
-      </Aviso>
+      <>
+        {barraData}
+        <Aviso tipo="erro">
+          <strong>Não dá pra cotar:</strong> {resultado.mensagem}.
+          {precisaEstado && (
+            <>
+              {" "}
+              <Link href={`/negociacoes/${negociacaoId}/editar`} className="font-semibold underline">
+                Informar/revisar o estado de circulação
+              </Link>
+            </>
+          )}
+          {resultado.codigo === "plano_indisponivel" && (
+            <Botao variante="secundario" tamanho="sm" className="ml-2" onClick={() => mudar({ plano: null })}>
+              Limpar plano
+            </Botao>
+          )}
+        </Aviso>
+      </>
     );
   }
 
   if (resultado.status === "fora_da_tabela") {
     return (
       <div className="space-y-4">
+        {barraData}
         <div className="rounded-2xl border border-ambar-300 bg-ambar-100 p-5">
           <Selo cor="ambar">Fora da tabela</Selo>
           <p className="mt-2 text-lg font-bold text-tinta">{resultado.mensagem}</p>
@@ -114,6 +156,7 @@ export function Cotador({ negociacaoId }: { negociacaoId: string }) {
   const r = resultado;
   return (
     <div className={`space-y-4 transition ${carregando ? "opacity-70" : ""}`}>
+      {barraData}
       <div className="flex flex-wrap items-center gap-2 text-xs text-stone-600">
         <Selo cor="marca">{NOMES_CATEGORIA[r.categoria] ?? r.categoria}</Selo>
         <span>

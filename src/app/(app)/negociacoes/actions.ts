@@ -27,7 +27,6 @@ function lerNegociacao(form: FormData) {
   if (!s("modelo")) erros.push("modelo");
   if (ano != null && (!Number.isInteger(ano) || ano < 1950 || ano > 2100)) erros.push("ano válido");
   if (fipe == null) erros.push("valor FIPE");
-  if (!s("uf")) erros.push("estado de circulação");
   return {
     erros,
     campos,
@@ -42,7 +41,7 @@ function lerNegociacao(form: FormData) {
       veiculo_ano: ano,
       veiculo_fipe_centavos: fipe ?? 0,
       veiculo_fipe_codigo: s("fipe_codigo") || null,
-      uf: s("uf").toUpperCase(),
+      uf: s("uf").toUpperCase() || null, // R2: opcional se a base atende uma regional só
     },
   };
 }
@@ -104,6 +103,8 @@ export async function moverEtapa(id: string, etapa: string, motivoPerda?: string
 
 /** Parâmetros que o vendedor ajusta no cotador. */
 export interface Ajustes {
+  /** Data da cotação (AAAA-MM-DD). Padrão: hoje. Permite conferir uma tabela antiga (ex.: caso P08). */
+  data?: string | null;
   plano: string | null;
   adicionais: Record<string, string[]>;
   adesoes: Record<string, number>;
@@ -116,7 +117,7 @@ async function montarEntrada(negociacaoId: string, ajustes: Ajustes) {
   const { data: neg, error } = await supabase.from("negociacoes").select("*").eq("id", negociacaoId).single();
   if (error || !neg) throw new Error("Negociação não encontrada");
   const entrada: EntradaCotacao = {
-    data: hojeISO(),
+    data: ajustes.data && /^\d{4}-\d{2}-\d{2}$/.test(ajustes.data) ? ajustes.data : hojeISO(),
     base: perfil.base_id,
     uf: neg.uf,
     tipo: neg.veiculo_tipo,

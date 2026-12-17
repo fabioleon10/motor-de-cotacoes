@@ -148,11 +148,9 @@ export function FormNegociacao({
           <Campo rotulo="Placa" dica="Opcional">
             <input name="placa" defaultValue={v.placa} placeholder="ABC1D23" className={`${classeInput} uppercase`} maxLength={8} />
           </Campo>
-          <Campo rotulo="Estado onde circula">
-            <select name="uf" required defaultValue={v.uf ?? ""} className={classeInput}>
-              <option value="" disabled>
-                Escolha…
-              </option>
+          <Campo rotulo="Estado onde circula" dica="Define a regional e a tabela de preços">
+            <select name="uf" defaultValue={v.uf ?? ""} className={classeInput}>
+              <option value="">Escolha…</option>
               {UFS.map((u) => (
                 <option key={u} value={u}>
                   {u} — {NOME_UF[u]}

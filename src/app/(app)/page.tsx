@@ -10,9 +10,14 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
   const supabase = await criarClienteServidor();
   const hoje = hojeISO();
 
-  const [{ data: negs }, { data: cotacoes }] = await Promise.all([
+  const [{ data: negs }, { data: cotacoes }, { count: enviadas }] = await Promise.all([
     supabase.from("negociacoes").select("id, etapa, cliente_nome, veiculo_marca, veiculo_modelo, updated_at").order("updated_at", { ascending: false }).limit(1000),
     supabase.from("cotacoes").select("id, numero, criado_em, status, token, cliente, negociacao_id").order("criado_em", { ascending: false }).limit(200),
+    supabase
+      .from("negociacao_eventos")
+      .select("id", { count: "exact", head: true })
+      .like("descricao", "Proposta nº % enviada%")
+      .gte("created_at", `${hoje}T00:00:00-03:00`),
   ]);
 
   const porEtapa = Object.fromEntries(ETAPAS.map((e) => [e.id, (negs ?? []).filter((n) => n.etapa === e.id).length]));
@@ -24,7 +29,7 @@ export default async function Inicio({ searchParams }: { searchParams: Promise<{
   const cards = [
     { rotulo: "Negociações abertas", valor: abertas, href: "/negociacoes" },
     { rotulo: "Cotações hoje", valor: cotacoesHoje, href: "/cotacoes" },
-    { rotulo: "Em negociação", valor: porEtapa.em_negociacao ?? 0, href: "/negociacoes" },
+    { rotulo: "Propostas enviadas hoje", valor: enviadas ?? 0, href: "/cotacoes" },
     { rotulo: "Vendas", valor: porEtapa.venda ?? 0, href: "/negociacoes" },
   ];
 
