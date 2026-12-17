@@ -54,7 +54,7 @@ export default async function PaginaProposta({ params }: { params: Promise<{ tok
       <article className="mx-auto max-w-4xl overflow-hidden rounded-3xl bg-white shadow-xl shadow-stone-900/10 print:max-w-none print:rounded-none print:shadow-none">
         {/* cabeçalho */}
         <header className="relative overflow-hidden bg-marca-800 px-5 py-5 text-white sm:px-8 sm:py-6">
-          <div className="relative flex flex-wrap items-center justify-between gap-3">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <LogoMarca className="h-10 w-10" />
               <div className="leading-tight">
@@ -69,7 +69,7 @@ export default async function PaginaProposta({ params }: { params: Promise<{ tok
               </p>
             </div>
           </div>
-          <div className="pointer-events-none absolute -top-16 -right-10 h-48 w-48 rounded-full border-[28px] border-marca-700/70" />
+          <div className="pointer-events-none absolute -top-20 -right-16 z-0 h-48 w-48 rounded-full border-[28px] border-marca-700/50" />
         </header>
 
         {vencida && (

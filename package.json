@@ -30,6 +30,7 @@
     "eslint": "^9",
     "eslint-config-next": "15.5.4",
     "pg": "^8.16.3",
+    "playwright-core": "^1.53.2",
     "tailwindcss": "^4",
     "tsx": "^4.20.3",
     "typescript": "^5",
