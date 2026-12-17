@@ -2,6 +2,8 @@
 
 Do cliente à proposta no WhatsApp em 5 passos.
 
+**App:** https://motor-de-cotacoes-ten.vercel.app
+
 **Acessos de teste**
 
 | Perfil | E-mail | Senha | O que vê |
@@ -51,6 +53,8 @@ Ajuste com o cliente (tudo recalcula na hora):
 ![Cotador ajustado](img/05-cotador-ajustado.png)
 
 > A mensalidade não é editável: é sempre a da tabela + adicionais − cupom.
+>
+> **Data da cotação:** por padrão é hoje. Dá pra trocar para conferir a tabela que valia em outra data (ex.: caso P08, 25/09/2026, que usa a tabela antiga do Sudeste).
 
 ## 4. Gerar a cotação e enviar a proposta
 

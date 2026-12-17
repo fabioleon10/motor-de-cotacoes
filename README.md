@@ -8,6 +8,7 @@ preços e usuários.
 
 **Stack:** Next.js 15 (App Router) · TypeScript · Tailwind CSS 4 · Supabase (Postgres, Auth, RLS) · Vitest
 
+- 🌐 **App publicado:** https://motor-de-cotacoes-ten.vercel.app
 - 📘 [Manual de como cotar](docs/MANUAL.md)
 - 📐 Regras do cálculo: [docs/playbook.md](docs/playbook.md) · dados: [data/dados.json](data/dados.json)
 
@@ -49,7 +50,7 @@ Nenhuma chave está no código: o `.env.local` é ignorado pelo Git.
 
 ### Deploy (Vercel)
 
-Importe o repositório na Vercel e configure as três primeiras variáveis acima em *Environment Variables*.
+Importe o repositório na Vercel e configure as três primeiras variáveis acima em *Environment Variables*. O `vercel.json` põe as funções em São Paulo (`gru1`), na mesma região do banco.
 
 ## Como está organizado
 
