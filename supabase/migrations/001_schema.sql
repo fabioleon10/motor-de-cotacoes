@@ -269,7 +269,11 @@ drop policy if exists cotacoes_ler on cotacoes;
 create policy cotacoes_ler on cotacoes for select to authenticated
   using (criado_por = auth.uid() or is_admin());
 
-grant usage on schema public to anon, authenticated;
+grant usage on schema public to anon, authenticated, service_role;
+-- service_role (só no servidor): grava as cotações e cria usuários
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+grant execute on all functions in schema public to service_role;
 grant select, insert, update, delete on all tables in schema public to authenticated;
 revoke insert, update, delete on cotacoes from authenticated;
 grant execute on function proposta_publica(text) to anon, authenticated;
